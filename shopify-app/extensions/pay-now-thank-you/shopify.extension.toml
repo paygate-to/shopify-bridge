@@ -1,0 +1,22 @@
+api_version = "2026-10"
+
+[[extensions]]
+name = "Pay now button (thank-you page)"
+handle = "pay-now-thank-you"
+type = "ui_extension"
+
+[[extensions.targeting]]
+module = "./src/PayNow.jsx"
+target = "purchase.thank-you.block.render"
+
+[extensions.capabilities]
+# Needed to ask your PayGate bridge whether the order still needs paying.
+# Turn it on once in the Dev Dashboard: your app > Settings > Access requests > Enable network access.
+network_access = true
+
+[extensions.settings]
+[[extensions.settings.fields]]
+key = "bridge_url"
+type = "single_line_text_field"
+name = "Bridge address"
+description = "Your PayGate bridge address, for example https://pay.yourdomain.com"

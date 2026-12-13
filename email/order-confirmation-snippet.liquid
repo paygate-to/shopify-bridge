@@ -1,0 +1,28 @@
+{%- comment -%}
+  PayGate bridge: "Pay now" button for the Order confirmation email.
+  Shopify admin > Settings > Notifications > Customer notifications > Order confirmation > Edit code.
+  Paste this right above the line  {% if order_status_url %}  (the "View your order" button).
+  1. Set your bridge address below (no slash at the end).
+  2. Keep the two names exactly the same as your manual payment methods.
+{%- endcomment -%}
+{%- assign paygate_bridge = 'https://pay.yourdomain.com' -%}
+{%- assign paygate_card_name = 'Pay by card' | handleize -%}
+{%- assign paygate_crypto_name = 'Pay with crypto' | handleize -%}
+{%- assign paygate_method = '' -%}
+{%- for transaction in transactions -%}
+  {%- assign paygate_g1 = transaction.gateway | handleize -%}
+  {%- assign paygate_g2 = transaction.gateway_display_name | handleize -%}
+  {%- if paygate_g1 == paygate_card_name or paygate_g2 == paygate_card_name -%}{%- assign paygate_method = 'card' -%}{%- endif -%}
+  {%- if paygate_g1 == paygate_crypto_name or paygate_g2 == paygate_crypto_name -%}{%- assign paygate_method = 'crypto' -%}{%- endif -%}
+{%- endfor -%}
+{%- if paygate_method != '' and financial_status == 'pending' -%}
+  {%- if paygate_method == 'card' -%}{%- assign paygate_label = 'Pay by card now' -%}{%- else -%}{%- assign paygate_label = 'Pay with crypto now' -%}{%- endif -%}
+<table class="row" style="width:100%;border-spacing:0;border-collapse:collapse;margin:16px 0 24px;">
+  <tr>
+    <td style="padding:16px;border:1px solid #e5e5e5;border-radius:8px;background:#fff8e5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+      <p style="margin:0 0 12px;font-size:16px;color:#333;"><strong>Complete your payment</strong><br>Your order is reserved. Press the button below to pay.</p>
+      <a href="{{ paygate_bridge }}/pay?o={{ id }}&amp;c={{ confirmation_number | url_encode }}" style="display:inline-block;padding:14px 24px;border-radius:4px;background:{{ shop.email_accent_color | default: '#1990c6' }};color:#ffffff;font-size:16px;text-decoration:none;">{{ paygate_label }}</a>
+    </td>
+  </tr>
+</table>
+{%- endif -%}

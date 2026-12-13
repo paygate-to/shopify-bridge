@@ -1,0 +1,6 @@
+# Optional: deploy from the command line instead of pasting worker.js in the dashboard.
+#   npx wrangler deploy
+#   npx wrangler secret put SHOPIFY_CLIENT_SECRET
+name = "paygate-shopify-bridge"
+main = "worker.js"
+compatibility_date = "2026-08-01"

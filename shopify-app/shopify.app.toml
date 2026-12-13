@@ -1,0 +1,15 @@
+# Your Shopify app for the PayGate bridge.
+# The Shopify CLI fills in client_id when you run:  npx @shopify/cli@latest app config link
+client_id = ""
+name = "PayGate bridge"
+application_url = "https://pay.yourdomain.com"
+embedded = false
+
+[access_scopes]
+scopes = "read_orders,write_orders"
+
+[auth]
+redirect_urls = [ "https://pay.yourdomain.com/" ]
+
+[webhooks]
+api_version = "2026-10"

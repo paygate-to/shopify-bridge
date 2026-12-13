@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+test/admin-schema-*.json
+.shopify/
+*.log
+shopify-app/extensions/*/manifest.json

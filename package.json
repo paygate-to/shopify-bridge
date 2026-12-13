@@ -1,0 +1,15 @@
+{
+  "name": "paygate-shopify-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PayGate.to card and crypto payments for Shopify, as a Cloudflare Worker.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js && node test/validate-graphql.js"
+  },
+  "devDependencies": {
+    "graphql": "^16.9.0",
+    "miniflare": "^4"
+  }
+}

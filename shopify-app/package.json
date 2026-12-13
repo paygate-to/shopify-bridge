@@ -1,0 +1,16 @@
+{
+  "name": "paygate-shopify-bridge-app",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "workspaces": [
+    "extensions/*"
+  ],
+  "scripts": {
+    "deploy": "shopify app deploy"
+  },
+  "devDependencies": {
+    "@shopify/cli": "^5",
+    "typescript": "^5.9.3"
+  }
+}
