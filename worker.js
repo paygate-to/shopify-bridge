@@ -55,10 +55,11 @@ const CONFIG = {
     enabled: true,
     paymentMethodName: 'Pay with crypto',
     // Coins you accept and the wallet each payout goes to.
-    // Coin ids: btc, ltc, doge, eth, trx, xrp, erc20_usdt, erc20_usdc, polygon_usdc,
+    // Coin ids: btc, xmr (Monero), ltc, doge, eth, trx, xrp, erc20_usdt, erc20_usdc, polygon_usdc,
     // bep20_usdt, trc20_usdt, sol_usdc, base_usdc ... (full list: https://<this worker>/coins)
     coins: {
       btc: 'bc1qYOUR_BITCOIN_WALLET',
+      xmr: '4YOUR_MONERO_WALLET',
       polygon_usdc: '0xYOUR_EVM_WALLET',
     },
     tolerance: 0.60,
@@ -71,7 +72,7 @@ const CONFIG = {
 /* Nothing below needs editing.                                              */
 /* ------------------------------------------------------------------------ */
 
-const BRIDGE_VERSION = '1.0.0';
+const BRIDGE_VERSION = '1.0.1';
 const SHOPIFY_API_VERSION = '2026-10';
 const METAFIELD_NS = 'paygate';
 const METAFIELD_KEY = 'payment';
@@ -110,7 +111,11 @@ export default {
 // Lets tests (and advanced users) override CONFIG values with environment variables.
 function withEnv(env) {
   const c = JSON.parse(JSON.stringify(CONFIG));
-  if (env.CONFIG_JSON) deepMerge(c, JSON.parse(env.CONFIG_JSON));
+  if (env.CONFIG_JSON) {
+    const o = JSON.parse(env.CONFIG_JSON);
+    deepMerge(c, o);
+    if (o.crypto && o.crypto.coins) c.crypto.coins = o.crypto.coins; // a coin list replaces the template's list
+  }
   return c;
 }
 function deepMerge(a, b) { for (const k of Object.keys(b)) { if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object') deepMerge(a[k], b[k]); else a[k] = b[k]; } return a; }
@@ -548,14 +553,14 @@ function page(title, body, statusCode = 200) {
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 main{max-width:520px;margin:40px auto;padding:0 16px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px 24px;text-align:center}
 h1{font-size:22px;margin:0 0 12px}.lead{font-size:17px}.muted{color:var(--muted);font-size:14px}a{color:inherit}
-.qr{width:220px;height:220px;image-rendering:pixelated;margin:8px auto;display:block}.amount{font-size:20px}.addr code{word-break:break-all;font-size:15px}
+.qr{width:220px;height:220px;image-rendering:pixelated;margin:8px auto;display:block}.amount{font-size:20px}.addr code{word-break:break-all;overflow-wrap:anywhere;font-size:15px}
 .copy{border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 8px;font-size:13px;cursor:pointer;vertical-align:middle}
 .coins{display:grid;gap:10px;margin-top:12px}.coin{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;text-align:left;background:#fff}
 .coin:hover{border-color:var(--fg)}.coin img{width:28px;height:28px;flex:none}.badge{width:28px;height:28px;border-radius:50%;background:#e9eaec;color:#45484d;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex:none}.badge[hidden],img[hidden]{display:none}
 .wait,.ok,.bad{margin:18px 0 6px;padding:12px;border-radius:8px}.wait{background:#f1f1f1}.ok{background:#e7f6ec;color:var(--ok)}.bad{background:#fdecea;color:var(--bad)}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid #999;border-top-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-1px;margin-right:6px}@keyframes s{to{transform:rotate(360deg)}}
 .btn{display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none}
-table.check{width:100%;border-collapse:collapse;text-align:left}table.check td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+table.check{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}table.check td:first-child{width:32px}table.check td{overflow-wrap:anywhere}table.check td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
 </style></head><body><main><div class="card"><h1>${esc(title)}</h1>${body}</div><p class="muted" style="text-align:center">Secure payment</p></main></body></html>`,
     { status: statusCode, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
 }

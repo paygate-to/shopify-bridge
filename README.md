@@ -1,6 +1,6 @@
 # PayGate.to Shopify bridge
 
-Accept **card payments** (Visa, Mastercard, Apple Pay, Google Pay) and **crypto payments** (Bitcoin, USDT, USDC and more) on your Shopify store, with **instant payouts to your own wallet**. No sign-up, no KYC, no server: the bridge is a free Cloudflare Worker that you own.
+Accept **card payments** (Visa, Mastercard, Apple Pay, Google Pay) and **crypto payments** (Bitcoin, Monero (XMR), USDT, USDC and more) on your Shopify store, with **instant payouts to your own wallet**. No sign-up, no KYC, no server: the bridge is a free Cloudflare Worker that you own.
 
 - Your customers choose **Pay by card** or **Pay with crypto** at checkout.
 - They press **Pay by card now** / **Pay with crypto now** on the thank-you page, on their order page, or in their order confirmation email.

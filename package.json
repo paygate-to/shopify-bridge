@@ -1,6 +1,6 @@
 {
   "name": "paygate-shopify-bridge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "PayGate.to card and crypto payments for Shopify, as a Cloudflare Worker.",
   "license": "MIT",
